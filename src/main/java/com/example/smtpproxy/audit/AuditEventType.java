@@ -1,0 +1,23 @@
+package com.example.smtpproxy.audit;
+
+public enum AuditEventType {
+    CONNECT,
+    EHLO,
+    AUTH_ATTEMPT,
+    AUTH_SUCCESS,
+    AUTH_FAILURE,
+    MAIL_FROM,
+    RCPT_TO,
+    DATA_START,
+    DATA_COMPLETE,
+    MIME_ERROR,
+    ATTACHMENT_EXTRACTED,
+    ATTACHMENT_STORED,
+    ATTACHMENT_STORE_FAILED,
+    FORWARDED,
+    FORWARD_FAILED,
+    QUIT,
+    DISCONNECT,
+    ERROR,
+    TIMEOUT
+}

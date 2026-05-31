@@ -1,0 +1,70 @@
+smtp-proxy:
+  server:
+    port: 2525
+    bind-address: "0.0.0.0"
+    banner: "smtp-proxy ESMTP ready"
+    max-connections: 1000
+    idle-timeout-seconds: 300
+    max-message-size-mb: 200
+
+  upstream:
+    host: "127.0.0.1"
+    port: 1025
+    starttls: false
+    connect-timeout-ms: 5000
+    read-timeout-ms: 30000
+
+  auth:
+    mode: "rewrite"
+
+  alias:
+    enabled: true
+    mode: "config"
+    mappings:
+      "testuser": "Test User"
+      "usera": "技术中台"
+      "userb": "业务中台"
+
+  attachment:
+    size-threshold-mb: 30
+    storage:
+      type: "local"
+      local:
+        base-path: "./data/attachments"
+        base-url: "http://localhost:8080/attachments"
+
+  audit:
+    enabled: true
+    backend: "local"
+    local:
+      log-mail-content: false
+      content-max-size-kb: 512
+    webhook:
+      url: "http://localhost:9090/api/audit/delivery"
+      connect-timeout-ms: 3000
+      read-timeout-ms: 10000
+
+spring:
+  datasource:
+    url: "jdbc:h2:file:./data/smtp-proxy;AUTO_SERVER=TRUE"
+    driver-class-name: "org.h2.Driver"
+    username: "sa"
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  flyway:
+    enabled: true
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.example.smtpproxy: DEBUG
+    io.netty: INFO
